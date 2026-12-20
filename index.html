@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3179 · Resume Builder from a Local Profile</title>
+<meta name="description" content="Build a clean resume from a profile saved in your browser.">
+<style>:root{--bg:#1c1c14;--a1:#f59e0b;--a2:#a3e635;--ink:#fafaf9;--paper:#2e2e22}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="scroll">
+<header>
+<div class="icon" aria-hidden="true">📄 🗂️</div>
+<p class="kicker">ARA 3179 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3179"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3179", "num": 3179, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Resume Builder from a Local Profile", "pt": "Gerador de Currículos a partir de Perfil Local", "es": "Generador de Currículums desde un Perfil Local"}, "tagline": {"en": "Build a clean resume from a profile saved in your browser.", "pt": "Monte um currículo limpo a partir de um perfil salvo no navegador.", "es": "Crea un currículum limpio desde un perfil guardado en tu navegador."}, "group": {"en": "Documents", "pt": "Documentos", "es": "Documentos"}, "tips": {"en": ["Templates save retyping the same fields.", "Number and index early; searching later is painful.", "Compare versions before overwriting anything."], "pt": ["Modelos evitam redigitar os mesmos campos.", "Numere e indexe cedo; procurar depois é doloroso.", "Compare versões antes de sobrescrever qualquer coisa."], "es": ["Las plantillas evitan reescribir los mismos campos.", "Numera e indexa pronto; buscar después es doloroso.", "Compara versiones antes de sobrescribir nada."]}, "toolTitle": {"en": "Resume generator", "pt": "Gerador de currículos", "es": "Generador de currículums"}, "toolDesc": {"en": "Build a clean resume from a locally saved profile, ready to copy or print.", "pt": "Monta um currículo limpo a partir de perfil salvo localmente, para copiar ou imprimir.", "es": "Crea un currículum limpio desde un perfil guardado localmente, para copiar o imprimir."}, "toolJs": "\nconst STR={en:{name:\"Full name\",role:\"Target role\",contact:\"Contact (email / phone / city)\",summary:\"Summary\",exp:\"Experience - one per line: Role | Company | Period | Description\",edu:\"Education - one per line\",skills:\"Skills (comma separated)\",preview:\"Preview\",text:\"Text / Markdown version\",copy:\"Copy text\",copied:\"Copied!\",print:\"Print\",clear:\"Clear profile\",experience:\"Experience\",education:\"Education\",skillsH:\"Skills\"},pt:{name:\"Nome completo\",role:\"Cargo desejado\",contact:\"Contato (e-mail / telefone / cidade)\",summary:\"Resumo\",exp:\"Experiências - uma por linha: Cargo | Empresa | Período | Descrição\",edu:\"Educação - uma por linha\",skills:\"Habilidades (separadas por vírgula)\",preview:\"Pré-visualização\",text:\"Versão texto / Markdown\",copy:\"Copiar texto\",copied:\"Copiado!\",print:\"Imprimir\",clear:\"Limpar perfil\",experience:\"Experiência\",education:\"Educação\",skillsH:\"Habilidades\"},es:{name:\"Nombre completo\",role:\"Puesto deseado\",contact:\"Contacto (correo / teléfono / ciudad)\",summary:\"Resumen\",exp:\"Experiencia: una por línea: Puesto | Empresa | Periodo | Descripción\",edu:\"Educación: una por línea\",skills:\"Habilidades (separadas por comas)\",preview:\"Vista previa\",text:\"Versión texto / Markdown\",copy:\"Copiar texto\",copied:\"¡Copiado!\",print:\"Imprimir\",clear:\"Borrar perfil\",experience:\"Experiencia\",education:\"Educación\",skillsH:\"Habilidades\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nlet st;try{st=JSON.parse(localStorage.getItem(NS+\"data\")||\"null\")}catch(e){st=null}\nif(!st||typeof st.name!==\"string\")st={name:\"\",role:\"\",contact:\"\",summary:\"\",exp:\"\",edu:\"\",skills:\"\"};\nfunction save(){try{localStorage.setItem(NS+\"data\",JSON.stringify(st))}catch(e){}}\nfunction expLines(){return st.exp.split(/\\r?\\n/).filter(l=>l.trim()).map(l=>{const p=l.split(\"|\").map(x=>x.trim());return{role:p[0]||\"\",company:p[1]||\"\",period:p[2]||\"\",desc:p.slice(3).join(\" | \")||\"\"}})}\nfunction md(){let out=\"# \"+st.name+\"\\n\";if(st.role)out+=\"**\"+st.role+\"**\\n\";if(st.contact)out+=st.contact+\"\\n\";if(st.summary)out+=\"\\n\"+st.summary+\"\\n\";\n const ex=expLines();if(ex.length){out+=\"\\n## \"+s.experience+\"\\n\";ex.forEach(x=>{out+=\"\\n### \"+x.role+(x.company?\" - \"+x.company:\"\")+\"\\n\";if(x.period)out+=\"_\"+x.period+\"_\\n\";if(x.desc)out+=x.desc+\"\\n\"})}\n const ed=st.edu.split(/\\r?\\n/).filter(l=>l.trim());if(ed.length)out+=\"\\n## \"+s.education+\"\\n\"+ed.map(l=>\"- \"+l.trim()).join(\"\\n\")+\"\\n\";\n const sk=st.skills.split(\",\").map(x=>x.trim()).filter(Boolean);if(sk.length)out+=\"\\n## \"+s.skillsH+\"\\n\"+sk.join(\" · \")+\"\\n\";return out}\nfunction render(){const ex=expLines();const ed=st.edu.split(/\\r?\\n/).filter(l=>l.trim());const sk=st.skills.split(\",\").map(x=>x.trim()).filter(Boolean);\n let h='<div class=\"grid2\"><label>'+esc(s.name)+'<input id=\"f-name\" type=\"text\" value=\"'+esc(st.name)+'\"><\/label><label>'+esc(s.role)+'<input id=\"f-role\" type=\"text\" value=\"'+esc(st.role)+'\"><\/label><label>'+esc(s.contact)+'<input id=\"f-contact\" type=\"text\" value=\"'+esc(st.contact)+'\"><\/label><label>'+esc(s.skills)+'<input id=\"f-skills\" type=\"text\" value=\"'+esc(st.skills)+'\"><\/label><\/div>';\n h+='<label>'+esc(s.summary)+'<textarea id=\"f-summary\" rows=\"3\">'+esc(st.summary)+'<\/textarea><\/label><label>'+esc(s.exp)+'<textarea id=\"f-exp\" rows=\"5\">'+esc(st.exp)+'<\/textarea><\/label><label>'+esc(s.edu)+'<textarea id=\"f-edu\" rows=\"3\">'+esc(st.edu)+'<\/textarea><\/label>';\n h+='<h3>'+esc(s.preview)+'<\/h3><div class=\"card\"><p class=\"big\">'+esc(st.name||\"-\")+'<\/p>'+(st.role?'<p><strong>'+esc(st.role)+'<\/strong><\/p>':\"\")+(st.contact?'<p>'+esc(st.contact)+'<\/p>':\"\")+(st.summary?'<p>'+esc(st.summary)+'<\/p>':\"\");\n if(ex.length){h+='<h4>'+esc(s.experience)+'<\/h4>';ex.forEach(x=>{h+='<p><strong>'+esc(x.role)+'<\/strong>'+(x.company?\" - \"+esc(x.company):\"\")+(x.period?' <span class=\"chip\">'+esc(x.period)+'<\/span>':\"\")+(x.desc?\"<br>\"+esc(x.desc):\"\")+'<\/p>'})}\n if(ed.length)h+='<h4>'+esc(s.education)+'<\/h4><ul class=\"clean\">'+ed.map(l=>'<li>'+esc(l.trim())+'<\/li>').join(\"\")+'<\/ul>';\n if(sk.length)h+='<h4>'+esc(s.skillsH)+'<\/h4><p>'+sk.map(x=>'<span class=\"chip\">'+esc(x)+'<\/span>').join(\" \")+'<\/p>';\n h+='<\/div><label>'+esc(s.text)+'<textarea id=\"md\" rows=\"9\" readonly class=\"mono\">'+esc(md())+'<\/textarea><\/label>';\n h+='<div class=\"row\"><button type=\"button\" id=\"copy\">'+esc(s.copy)+'<\/button><button type=\"button\" id=\"print\">'+esc(s.print)+'<\/button><button type=\"button\" class=\"ghost\" id=\"clr\">'+esc(s.clear)+'<\/button><span id=\"msg\" class=\"ok\"><\/span><\/div>';\n el.innerHTML=h;\n [\"name\",\"role\",\"contact\",\"summary\",\"exp\",\"edu\",\"skills\"].forEach(k=>{el.querySelector(\"#f-\"+k).onchange=e=>{st[k]=e.target.value;save();render()}});\n el.querySelector(\"#copy\").onclick=()=>{const t=el.querySelector(\"#md\");t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);else document.execCommand(\"copy\");el.querySelector(\"#msg\").textContent=s.copied};\n el.querySelector(\"#print\").onclick=()=>window.print();\n el.querySelector(\"#clr\").onclick=()=>{st={name:\"\",role:\"\",contact:\"\",summary:\"\",exp:\"\",edu:\"\",skills:\"\"};save();render()};\n}\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
